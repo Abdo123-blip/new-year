@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year My Love</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #6a0572, #ff4ecd, #b5179e);
+    background-size: 300% 300%;
+    animation: bgMove 10s infinite alternate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+@keyframes bgMove {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+.container {
+    z-index: 3;
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease;
+}
+
+p {
+    font-size: 1.6em;
+    line-height: 1.7;
+    animation: fadeIn 3s ease;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff5fcb, #9d4edd);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 95, 203, 0.8);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* sparkles */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: pink;
+    border-radius: 50%;
+    animation: sparkle 4s linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes sparkle {
+    0% { transform: translateY(100vh) scale(0); }
+    100% { transform: translateY(-10vh) scale(1); }
+}
+
+/* fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: transparent;
+    border-radius: 50%;
+    animation: explode 2s ease-out infinite;
+}
+
+@keyframes explode {
+    0% {
+        box-shadow:
+            0 0 #ff4ecd,
+            0 0 #9d4edd,
+            0 0 #ff5fcb;
+    }
+    100% {
+        box-shadow:
+            100px -100px #ff4ecd,
+            -120px 80px #9d4edd,
+            80px 120px #ff5fcb;
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="step1">
+    <button onclick="nextStep(2)">Click here princess 👑</button>
+</div>
+
+<div class="container hidden" id="step2">
+    <h1>🎆 Happy New Year 2026 🎆</h1>
+    <button onclick="nextStep(3)">Click here Lolo 💕</button>
+</div>
+
+<div class="container hidden" id="step3">
+    <h1>💖 إلى أميرتي الجميلة 💖</h1>
+    <p>
+        كل سنة وإنتِ أحلى حاجة حصلت في حياتي❤️<br>
+        وجودك هو السبب إن أيامي تبقى منورة ✨<br>
+        سنة 2026 مش هتكون كاملة غير وإنتِ معايا 💕<br>
+    </p>
+</div>
+
+<script>
+function nextStep(step) {
+    document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+    document.getElementById('step' + step).classList.remove('hidden');
+}
+
+// sparkles
+for (let i = 0; i < 70; i++) {
+    let s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    document.body.appendChild(s);
+}
+
+// fireworks
+for (let i = 0; i < 6; i++) {
+    let f = document.createElement('div');
+    f.className = 'firework';
+    f.style.top = Math.random() * 60 + 'vh';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
